@@ -1,0 +1,89 @@
+appId: com.mugen.premium
+productName: Mugen Premium
+copyright: Copyright © 2026 Mugen Premium
+directories:
+  output: release-premium
+  buildResources: build
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+  - '!**/node_modules/*'
+extraMetadata:
+  main: electron/main.mjs
+  name: mugen-premium
+  productName: Mugen Premium
+  homepage: https://mugen-app.example
+protocols:
+  - name: Mugen Premium Deep Link
+    schemes:
+      - mugen-premium
+fileAssociations:
+  - ext: mugen
+    name: Mugen Backup
+    description: Mugen & Mugen Premium Backup Bundle
+    role: Editor
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+        - arm64
+    - target: portable
+      arch:
+        - x64
+        - arm64
+    - target: appx
+      arch:
+        - x64
+        - arm64
+  icon: build/icons-premium/icon.ico
+  artifactName: MugenPremium-${version}-${arch}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  deleteAppDataOnUninstall: false
+  license: electron/LICENSE.txt
+  include: electron/installer.nsh
+  artifactName: MugenPremium-Setup-${version}-${arch}.${ext}
+portable:
+  artifactName: MugenPremium-Portable-${version}-${arch}.${ext}
+appx:
+  identityName: Mugen.MugenPremium
+  publisher: CN=MUGEN-PUBLISHER-PLACEHOLDER
+  publisherDisplayName: Mugen
+  applicationId: MugenPremium
+  displayName: Mugen Premium
+  backgroundColor: '#0D0D10'
+  languages:
+    - en-US
+  artifactName: MugenPremium-${version}-${arch}.appx
+mac:
+  category: public.app-category.productivity
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+  icon: build/icons-premium/icon-512.png
+  artifactName: Mugen-Premium.${ext}
+linux:
+  category: Utility
+  maintainer: Mugen Team <support@mugen-app.example>
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+  icon: build/icons-premium/icon-512.png
+  artifactName: MugenPremium.${ext}
+publish:
+  provider: github
+  releaseType: release
+  channel: premium

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mugen Mini Timer</title>
+    <style>
+      * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+      body {
+        margin: 0;
+        background: rgba(13, 13, 16, 0.94);
+        color: #F4F3F0;
+        border: 1px solid rgba(212, 178, 112, 0.32);
+        border-radius: 16px;
+        height: 100vh;
+        padding: 10px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        -webkit-app-region: drag;
+        overflow: hidden;
+      }
+      .left { min-width: 0; }
+      .mode {
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #E8CFA0;
+      }
+      .time {
+        font-size: 22px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.15;
+      }
+      .task {
+        font-size: 11px;
+        color: #A1A1B0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 145px;
+      }
+      button {
+        -webkit-app-region: no-drag;
+        border: none;
+        border-radius: 10px;
+        padding: 8px 12px;
+        background: #D4B270;
+        color: #09090B;
+        font-weight: 600;
+        font-size: 12px;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="left">
+      <div class="mode" id="mode">FOCUS</div>
+      <div class="time" id="time">25:00</div>
+      <div class="task" id="task">Focus Session</div>
+    </div>
+    <button id="toggleBtn">▶</button>
+    <script>
+      window.desktopAux?.onMiniTimerData((st) => {
+        document.getElementById('mode').textContent = (st.mode || 'focus').toUpperCase()
+        document.getElementById('time').textContent = st.timeText || '25:00'
+        document.getElementById('task').textContent = st.taskLabel || 'Focus Session'
+        document.getElementById('toggleBtn').textContent = st.status === 'running' ? '⏸' : '▶'
+      })
+      document.getElementById('toggleBtn').onclick = () =>
+        window.desktopAux?.sendMiniTimerCmd('toggle')
+    </script>
+  </body>
+</html>

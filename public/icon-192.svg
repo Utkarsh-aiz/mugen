@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192" fill="none">
+  <defs>
+    <linearGradient id="bg192" x1="0" y1="0" x2="192" y2="192" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#221D30"/>
+      <stop offset="100%" stop-color="#14141B"/>
+    </linearGradient>
+    <linearGradient id="loop192" x1="24" y1="112" x2="168" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F29BB5"/>
+      <stop offset="35%" stop-color="#F4A261"/>
+      <stop offset="70%" stop-color="#9B8AE6"/>
+      <stop offset="100%" stop-color="#6FA8DC"/>
+    </linearGradient>
+    <linearGradient id="leaf192" x1="96" y1="30" x2="96" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#80ED99"/>
+      <stop offset="100%" stop-color="#2E6F40"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="46" fill="url(#bg192)"/>
+  <circle cx="96" cy="100" r="56" fill="#9B8AE6" fill-opacity="0.14"/>
+  <path d="M57 126C38.4 126 25.5 112.5 25.5 97.5C25.5 82.5 38.4 69 57 69C76.5 69 88.5 87 96 97.5C103.5 108 115.5 126 135 126C153.6 126 166.5 112.5 166.5 97.5C166.5 82.5 153.6 69 135 69C115.5 69 103.5 87 96 97.5C88.5 108 76.5 126 57 126Z" stroke="url(#loop192)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M96 97.5V48" stroke="#80ED99" stroke-width="7.5" stroke-linecap="round"/>
+  <path d="M96 71C77.5 71 65.5 57 68.5 38C87.5 39 96 53 96 71Z" fill="url(#leaf192)"/>
+  <path d="M96 62C114.5 62 126 48 123 30.5C104.5 31 96 45 96 62Z" fill="#74C69D"/>
+  <circle cx="44" cy="42" r="5.5" fill="#F2C94C"/>
+  <circle cx="148" cy="46" r="5" fill="#F29BB5"/>
+  <text x="96" y="164" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="22" font-weight="800" letter-spacing="6">MUGEN</text>
+</svg>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="mugen_premium_obsidian_bg">#0D0D10</color>
+    <color name="mugen_premium_gold">#D4B270</color>
+    <color name="colorPrimary">#D4B270</color>
+    <color name="colorPrimaryDark">#0D0D10</color>
+    <color name="colorAccent">#D4B270</color>
+</resources>

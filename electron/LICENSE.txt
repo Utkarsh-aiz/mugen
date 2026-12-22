@@ -1,0 +1,11 @@
+Mugen Premium Software License
+
+Copyright (c) 2026 Mugen Premium
+
+Permission is granted to install and use Mugen Premium on your personal or
+work devices for personal productivity, habit tracking, focus timing, notes,
+goals, and reminders.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.

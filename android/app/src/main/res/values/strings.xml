@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">MUGEN</string>
+    <string name="title_activity_main">MUGEN</string>
+    <string name="package_name">com.mugen.timetable</string>
+    <string name="custom_url_scheme">com.mugen.timetable</string>
+    <string name="shortcut_today">Today</string>
+    <string name="shortcut_focus">Start Focus</string>
+    <string name="shortcut_reminder">New Reminder</string>
+    <string name="shortcut_note">New Note</string>
+</resources>

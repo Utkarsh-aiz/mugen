@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MUGEN Mini Timer</title>
+    <style>
+      * { box-sizing: border-box; font-family: 'Poppins', system-ui, sans-serif; }
+      body {
+        margin: 0;
+        background: rgba(28, 28, 34, 0.94);
+        color: #f2f0f5;
+        border: 1.5px solid #9b8ae6;
+        border-radius: 14px;
+        height: 100vh;
+        padding: 10px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        -webkit-app-region: drag;
+        overflow: hidden;
+      }
+      .left { min-width: 0; }
+      .mode { font-size: 9px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: #f6b8cd; }
+      .time { font-size: 24px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+      .task { font-size: 11px; color: #ccc6d6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px; }
+      button {
+        -webkit-app-region: no-drag;
+        border: none;
+        border-radius: 10px;
+        padding: 8px 12px;
+        background: #2e6f40;
+        color: #fff;
+        font-weight: 800;
+        font-size: 12px;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="left">
+      <div class="mode" id="mode">POMODORO</div>
+      <div class="time" id="time">25:00</div>
+      <div class="task" id="task">Focus Timer</div>
+    </div>
+    <button id="toggleBtn">▶</button>
+    <script>
+      window.desktopAux?.onMiniTimerData((st) => {
+        document.getElementById('mode').textContent = (st.mode || 'focus').toUpperCase()
+        document.getElementById('time').textContent = st.timeText || '25:00'
+        document.getElementById('task').textContent = st.taskLabel || 'Focus Timer'
+        document.getElementById('toggleBtn').textContent = st.status === 'running' ? '⏸' : '▶'
+      })
+      document.getElementById('toggleBtn').onclick = () =>
+        window.desktopAux?.sendMiniTimerCmd('toggle')
+    </script>
+  </body>
+</html>

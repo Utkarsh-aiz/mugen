@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mugen Premium Alert</title>
+    <style>
+      * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+      body {
+        margin: 0;
+        background: #0D0D10;
+        color: #F4F3F0;
+        border: 1px solid rgba(212, 178, 112, 0.35);
+        border-radius: 18px;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .hdr {
+        -webkit-app-region: drag;
+        background: rgba(212, 178, 112, 0.12);
+        color: #E8CFA0;
+        padding: 10px 16px;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .body {
+        flex: 1;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+      }
+      .ring {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: 2px solid #D4B270;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #D4B270;
+        animation: pulse 1.6s ease-in-out infinite;
+      }
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); opacity: 0.8; }
+        50% { transform: scale(1.25); opacity: 1; }
+      }
+      h2 { margin: 4px 0 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+      .meta { font-size: 12px; color: #A1A1B0; }
+      .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; margin-top: 8px; }
+      button {
+        -webkit-app-region: no-drag;
+        border: none;
+        border-radius: 12px;
+        padding: 11px;
+        font-weight: 600;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      .btn-done { background: #D4B270; color: #09090B; }
+      .btn-snooze { background: #18181D; color: #F4F3F0; border: 1px solid rgba(255,255,255,0.12); }
+      .btn-open { background: transparent; color: #848494; font-size: 11px; padding: 4px; }
+    </style>
+  </head>
+  <body>
+    <div class="hdr">
+      <span>Mugen Premium · Priority Alert</span>
+      <span id="badge">DUE NOW</span>
+    </div>
+    <div class="body">
+      <div class="ring"><div class="dot"></div></div>
+      <h2 id="title">Reminder</h2>
+      <div class="meta" id="meta">Scheduled now</div>
+      <div class="actions">
+        <button class="btn-done" id="doneBtn">Complete</button>
+        <button class="btn-snooze" id="snoozeBtn">Snooze 10m</button>
+      </div>
+      <button class="btn-open" id="openBtn">Open in Mugen Premium</button>
+    </div>
+    <script>
+      let currentId = ''
+      window.desktopAux?.onAlarmData((p) => {
+        currentId = p.reminderId || ''
+        document.getElementById('title').textContent = p.title || 'Reminder'
+        document.getElementById('meta').textContent =
+          [p.dueLabel, p.amountLabel, p.body].filter(Boolean).join(' · ')
+        if (p.missedWhileAsleep) {
+          document.getElementById('badge').textContent = 'MISSED'
+        }
+      })
+      document.getElementById('doneBtn').onclick = () =>
+        window.desktopAux?.sendAlarmAction('done', currentId)
+      document.getElementById('snoozeBtn').onclick = () =>
+        window.desktopAux?.sendAlarmAction('snooze', currentId, 10)
+      document.getElementById('openBtn').onclick = () =>
+        window.desktopAux?.sendAlarmAction('open', currentId)
+    </script>
+  </body>
+</html>

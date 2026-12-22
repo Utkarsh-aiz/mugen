@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="today"
+        android:enabled="true"
+        android:icon="@drawable/ic_mugen_premium_foreground"
+        android:shortcutShortLabel="@string/shortcut_today">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="mugen-premium://tab/home"
+            android:targetPackage="com.mugen.premium"
+            android:targetClass="com.mugen.timetable.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="focus"
+        android:enabled="true"
+        android:icon="@drawable/ic_mugen_premium_foreground"
+        android:shortcutShortLabel="@string/shortcut_focus">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="mugen-premium://action/start-focus"
+            android:targetPackage="com.mugen.premium"
+            android:targetClass="com.mugen.timetable.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="new_reminder"
+        android:enabled="true"
+        android:icon="@drawable/ic_mugen_premium_foreground"
+        android:shortcutShortLabel="@string/shortcut_reminder">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="mugen-premium://action/new-reminder"
+            android:targetPackage="com.mugen.premium"
+            android:targetClass="com.mugen.timetable.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="new_note"
+        android:enabled="true"
+        android:icon="@drawable/ic_mugen_premium_foreground"
+        android:shortcutShortLabel="@string/shortcut_note">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:data="mugen-premium://action/new-note"
+            android:targetPackage="com.mugen.premium"
+            android:targetClass="com.mugen.timetable.MainActivity" />
+    </shortcut>
+</shortcuts>

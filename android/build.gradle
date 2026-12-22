@@ -1,0 +1,44 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+
+buildscript {
+    
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:9.4.1'
+        classpath 'com.google.gms:google-services:4.5.0'
+
+        // NOTE: Do not place your application dependencies here; they belong
+        // in the individual module build.gradle files
+    }
+}
+
+apply from: "variables.gradle"
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+subprojects {
+    afterEvaluate { proj ->
+        def hasJdk21 = System.getenv('JAVA_HOME_21') != null || new File('/usr/lib/jvm/java-21-openjdk').exists()
+        if (!hasJdk21) {
+            def hostMajor = JavaVersion.current().majorVersion.toInteger()
+            if (proj.extensions.findByName('java') != null) {
+                proj.java.toolchain.languageVersion.set(JavaLanguageVersion.of(hostMajor))
+            }
+            if (proj.extensions.findByName('kotlin') != null) {
+                proj.kotlin.jvmToolchain(hostMajor)
+            }
+        }
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}

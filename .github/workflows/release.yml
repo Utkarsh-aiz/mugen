@@ -1,0 +1,218 @@
+name: Build & Release MUGEN & Mugen Premium (Web, Android, Desktop)
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-web-and-android:
+    runs-on: ubuntu-latest
+    env:
+      VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
+      VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
+      VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+      VITE_FIREBASE_STORAGE_BUCKET: ${{ secrets.VITE_FIREBASE_STORAGE_BUCKET }}
+      VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+      VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
+      VITE_FIREBASE_APP_CHECK_SITE_KEY: ${{ secrets.VITE_FIREBASE_APP_CHECK_SITE_KEY }}
+      VITE_GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.VITE_GOOGLE_OAUTH_CLIENT_ID }}
+      VITE_GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.VITE_GOOGLE_OAUTH_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync version from tag & generate assets
+        run: |
+          TAG_VER="${GITHUB_REF_NAME#v}"
+          npm version "$TAG_VER" --no-git-tag-version --allow-same-version
+          node scripts/sync-version.mjs
+          node scripts/generate-sounds.mjs
+
+      - name: Test, Lint & Build Web
+        run: |
+          npm test
+          npm run lint
+          npm run build
+
+      - name: Restore optional Firebase google-services.json & release keystore
+        run: |
+          if [ -n "${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}" ]; then
+            echo "${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}" | base64 --decode > android/app/google-services.json
+          fi
+          if [ -n "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" ]; then
+            echo "${{ secrets.ANDROID_KEYSTORE_BASE64 }}" | base64 --decode > android/release.keystore
+          fi
+
+      - name: Sync Capacitor & Build Android APK / AAB
+        env:
+          ANDROID_KEYSTORE_PATH: android/release.keystore
+          ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASS: ${{ secrets.ANDROID_KEY_PASS }}
+        run: |
+          npx cap sync android
+          cd android
+          if [ -f release.keystore ] && [ -n "$ANDROID_KEYSTORE_PASS" ]; then
+            ./gradlew assembleFunkyRelease bundleFunkyRelease
+            cp app/build/outputs/apk/funky/release/app-funky-release.apk ../MUGEN-${GITHUB_REF_NAME}-release.apk
+            cp app/build/outputs/bundle/funky/release/app-funky-release.aab ../MUGEN-${GITHUB_REF_NAME}-release.aab
+          else
+            ./gradlew assembleFunkyDebug
+            cp app/build/outputs/apk/funky/debug/app-funky-debug.apk ../MUGEN-${GITHUB_REF_NAME}-debug.apk
+          fi
+
+      - name: Build Mugen Premium Web & Android APK
+        env:
+          ANDROID_KEYSTORE_PATH: android/release.keystore
+          ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          ANDROID_KEYSTORE_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASS: ${{ secrets.ANDROID_KEY_PASS }}
+        run: |
+          npm run build:premium
+          if [ -f android/app/src/premium/google-services.json ]; then
+            VITE_EDITION=premium npx cap sync android
+            cd android
+            if [ -f release.keystore ] && [ -n "$ANDROID_KEYSTORE_PASS" ]; then
+              ./gradlew assemblePremiumRelease bundlePremiumRelease
+              cp app/build/outputs/apk/premium/release/app-premium-release.apk ../MugenPremium-${GITHUB_REF_NAME}-release.apk
+              cp app/build/outputs/bundle/premium/release/app-premium-release.aab ../MugenPremium-${GITHUB_REF_NAME}-release.aab
+            else
+              ./gradlew assemblePremiumDebug
+              cp app/build/outputs/apk/premium/debug/app-premium-debug.apk ../MugenPremium-${GITHUB_REF_NAME}-debug.apk
+            fi
+          fi
+
+      - name: Upload Web & Android artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: mugen-web-android
+          path: |
+            dist/
+            MUGEN-*.apk
+            MUGEN-*.aab
+            MugenPremium-*.apk
+            MugenPremium-*.aab
+
+  build-desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            platform: win
+          - os: macos-latest
+            platform: mac
+          - os: ubuntu-latest
+            platform: linux
+    runs-on: ${{ matrix.os }}
+    env:
+      VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
+      VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
+      VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
+      VITE_FIREBASE_STORAGE_BUCKET: ${{ secrets.VITE_FIREBASE_STORAGE_BUCKET }}
+      VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
+      VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
+      VITE_FIREBASE_APP_CHECK_SITE_KEY: ${{ secrets.VITE_FIREBASE_APP_CHECK_SITE_KEY }}
+      VITE_GOOGLE_OAUTH_CLIENT_ID: ${{ secrets.VITE_GOOGLE_OAUTH_CLIENT_ID }}
+      VITE_GOOGLE_OAUTH_CLIENT_SECRET: ${{ secrets.VITE_GOOGLE_OAUTH_CLIENT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync tag version & build web bundle
+        shell: bash
+        run: |
+          TAG_VER="${GITHUB_REF_NAME#v}"
+          npm version "$TAG_VER" --no-git-tag-version --allow-same-version
+          node scripts/generate-sounds.mjs
+          npm run build
+
+      - name: Generate desktop icons (Linux)
+        if: matrix.platform == 'linux'
+        run: |
+          sudo apt-get update && sudo apt-get install -y librsvg2-bin
+          node scripts/generate-icons.mjs
+
+      - name: Build Desktop Installers
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          npx electron-builder --config electron/electron-builder.yml --${{ matrix.platform }} --publish never
+
+      - name: Build Mugen Premium Desktop Installers
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
+        run: |
+          npm run build:premium
+          VITE_EDITION=premium node scripts/generate-icons.mjs
+          if [ "${{ matrix.platform }}" = "win" ]; then
+            npx electron-builder --config electron/electron-builder.premium.yml --win --x64 --arm64 --publish never
+          else
+            npx electron-builder --config electron/electron-builder.premium.yml --${{ matrix.platform }} --publish never
+          fi
+
+      - name: Upload MSIX Store artifact (Windows)
+        if: matrix.platform == 'win'
+        uses: actions/upload-artifact@v4
+        with:
+          name: mugen-premium-msix
+          path: release-premium/*.appx
+
+      - name: Upload desktop installers
+        uses: actions/upload-artifact@v4
+        with:
+          name: mugen-desktop-${{ matrix.platform }}
+          path: |
+            release/*.exe
+            release/*.dmg
+            release/*.AppImage
+            release/*.deb
+            release/*.yml
+            release/*.blockmap
+            release-premium/*.exe
+            release-premium/*.dmg
+            release-premium/*.AppImage
+            release-premium/*.deb
+            release-premium/*.yml
+            release-premium/*.blockmap
+
+  publish-release:
+    needs: [build-web-and-android, build-desktop]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          merge-multiple: true
+
+      - name: Publish GitHub Release (Draft)
+        uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts/**/*
+          draft: true
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

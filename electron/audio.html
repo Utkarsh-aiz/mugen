@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>MUGEN Audio Daemon</title>
+  </head>
+  <body>
+    <script>
+      let ctx = null
+      let activeTimer = null
+      let activeAudio = null
+
+      function stopAll() {
+        if (activeTimer) {
+          clearTimeout(activeTimer)
+          activeTimer = null
+        }
+        if (activeAudio) {
+          try {
+            activeAudio.pause()
+            activeAudio.currentTime = 0
+          } catch {}
+          activeAudio = null
+        }
+        if ('speechSynthesis' in window) {
+          try {
+            window.speechSynthesis.cancel()
+          } catch {}
+        }
+      }
+
+      function playOnce(soundId, volume, baseOrigin) {
+        const url = `${baseOrigin}/sounds/${encodeURIComponent(soundId)}.wav`
+        const audio = new Audio(url)
+        audio.volume = Math.max(0.05, Math.min(1, volume || 0.8))
+        activeAudio = audio
+        audio.play().catch(() => {
+          // Web Audio fallback beep
+          try {
+            const Ctx = window.AudioContext || window.webkitAudioContext
+            if (!ctx && Ctx) ctx = new Ctx()
+            if (ctx) {
+              const osc = ctx.createOscillator()
+              const gain = ctx.createGain()
+              osc.type = 'triangle'
+              osc.frequency.value = 660
+              gain.gain.value = audio.volume * 0.3
+              osc.connect(gain)
+              gain.connect(ctx.destination)
+              osc.start()
+              osc.stop(ctx.currentTime + 0.45)
+            }
+          } catch {}
+        })
+      }
+
+      window.desktopAux?.onAudioCommand((cmd) => {
+        if (cmd.type === 'stop') {
+          stopAll()
+          return
+        }
+        if (cmd.type === 'play') {
+          stopAll()
+          const p = cmd.payload
+          const baseOrigin = cmd.baseOrigin || window.location.origin
+          const maxCycles = p.ringUntilDismissed ? 120 : Math.max(1, p.repeatCount || 2)
+          const gapMs = 1750
+          let cycle = 0
+
+          const tick = () => {
+            if (cycle >= maxCycles) return
+            const fade = p.gentleWakeFadeIn ? Math.min(1, 0.25 + cycle * 0.25) : 1
+            playOnce(p.soundId || 'classic-bell', (p.volume || 0.8) * fade, baseOrigin)
+            cycle += 1
+            if (cycle < maxCycles) {
+              activeTimer = setTimeout(tick, gapMs)
+            }
+          }
+          tick()
+
+          if (p.ttsEnabled && 'speechSynthesis' in window) {
+            try {
+              const u = new SpeechSynthesisUtterance(`Reminder: ${p.title}`)
+              u.volume = Math.max(0.1, Math.min(1, p.volume || 0.8))
+              window.speechSynthesis.speak(u)
+            } catch {}
+          }
+        }
+      })
+    </script>
+  </body>
+</html>

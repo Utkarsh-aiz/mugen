@@ -1,0 +1,292 @@
+/* ==========================================================================
+   MUGEN PREMIUM — Premium Edition Design Tokens
+   Quiet luxury: Obsidian (dark) & Ivory (light), 8-10 step tonal scales,
+   4/8px spacing grid, local typography, physics easing.
+   ========================================================================== */
+
+[data-edition="premium"] {
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+
+  /* 4/8px Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-pill: 9999px;
+
+  /* Motion */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 300ms;
+
+  /* Default Obsidian (Dark) 10-step tonal scale */
+  --tone-0: #09090B;
+  --tone-1: #0D0D10;
+  --tone-2: #121216;
+  --tone-3: #18181D;
+  --tone-4: #202027;
+  --tone-5: #2A2A33;
+  --tone-6: #383844;
+  --tone-7: #6E6E7D;
+  --tone-8: #A1A1B0;
+  --tone-9: #F4F3F0;
+
+  /* Semantic tokens mapped to tonal scale */
+  --bg-canvas: var(--tone-1);
+  --bg-card: var(--tone-2);
+  --bg-elevated: var(--tone-3);
+  --bg-subtle: var(--tone-3);
+  --bg-input: var(--tone-0);
+  --bg-glass: rgba(18, 18, 22, 0.78);
+  --border-card: rgba(255, 255, 255, 0.08);
+  --border-cell: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --text-primary: var(--tone-9);
+  --text-secondary: var(--tone-8);
+  --text-muted: #848494;
+  --header-strip: var(--tone-3);
+  --header-strip-text: var(--tone-8);
+  --ruled-line: rgba(255, 255, 255, 0.06);
+
+  /* Accent (Champagne Gold default) */
+  --accent-primary: #D4B270;
+  --accent-hover: #E0C389;
+  --accent-soft: rgba(212, 178, 112, 0.14);
+  --accent-text: #E8CFA0;
+  --accent-border: rgba(212, 178, 112, 0.34);
+
+  /* Status */
+  --badge-ontrack-bg: rgba(52, 211, 153, 0.13);
+  --badge-ontrack-text: #6EE7B7;
+  --badge-behind-bg: rgba(248, 113, 113, 0.13);
+  --badge-behind-text: #FCA5A5;
+  --title-green: var(--accent-text);
+
+  /* Layered Elevation Shadows */
+  --shadow-card:
+    0 1px 2px rgba(0, 0, 0, 0.45),
+    0 8px 24px -4px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --shadow-elevated:
+    0 4px 12px rgba(0, 0, 0, 0.5),
+    0 20px 48px -12px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --glow-card: none;
+}
+
+/* Ivory (Light) 10-step tonal scale */
+[data-edition="premium"][data-theme="light"],
+[data-edition="premium"][data-premium-theme="ivory"] {
+  --tone-0: #FFFFFF;
+  --tone-1: #FAF8F5;
+  --tone-2: #F4F1EC;
+  --tone-3: #ECE8E0;
+  --tone-4: #E2DDD3;
+  --tone-5: #CFC8BC;
+  --tone-6: #9E9689;
+  --tone-7: #6E675C;
+  --tone-8: #464038;
+  --tone-9: #161513;
+
+  --bg-canvas: var(--tone-1);
+  --bg-card: var(--tone-0);
+  --bg-elevated: var(--tone-0);
+  --bg-subtle: var(--tone-2);
+  --bg-input: var(--tone-1);
+  --bg-glass: rgba(250, 248, 245, 0.84);
+  --border-card: rgba(22, 21, 19, 0.08);
+  --border-cell: rgba(22, 21, 19, 0.06);
+  --border-strong: rgba(22, 21, 19, 0.15);
+  --text-primary: var(--tone-9);
+  --text-secondary: var(--tone-8);
+  --text-muted: var(--tone-7);
+  --header-strip: var(--tone-2);
+  --header-strip-text: var(--tone-7);
+  --ruled-line: rgba(22, 21, 19, 0.07);
+
+  --accent-primary: #9C7632;
+  --accent-hover: #826023;
+  --accent-soft: rgba(156, 118, 50, 0.11);
+  --accent-text: #75561E;
+  --accent-border: rgba(156, 118, 50, 0.30);
+
+  --badge-ontrack-bg: rgba(14, 116, 84, 0.10);
+  --badge-ontrack-text: #09523B;
+  --badge-behind-bg: rgba(185, 28, 28, 0.09);
+  --badge-behind-text: #991B1B;
+  --title-green: var(--accent-text);
+
+  --shadow-card:
+    0 1px 2px rgba(22, 21, 19, 0.04),
+    0 8px 24px -6px rgba(22, 21, 19, 0.07);
+  --shadow-elevated:
+    0 4px 12px rgba(22, 21, 19, 0.06),
+    0 24px 48px -12px rgba(22, 21, 19, 0.12);
+}
+
+/* Density & Font Scale overrides */
+[data-edition="premium"][data-density="compact"] {
+  --space-4: 12px;
+  --space-5: 16px;
+  --space-6: 18px;
+}
+
+[data-edition="premium"][data-font-size="sm"] {
+  font-size: 14px;
+}
+[data-edition="premium"][data-font-size="md"] {
+  font-size: 15px;
+}
+[data-edition="premium"][data-font-size="lg"] {
+  font-size: 16.5px;
+}
+
+/* Premium Surface Overrides for shared .bujo-card classes */
+[data-edition="premium"] .bujo-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  transition:
+    background-color var(--duration-base) var(--ease-spring),
+    border-color var(--duration-base) var(--ease-spring),
+    box-shadow var(--duration-base) var(--ease-spring),
+    transform var(--duration-base) var(--ease-spring);
+}
+
+[data-edition="premium"] .bujo-header-strip {
+  background-color: transparent;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border-cell);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 12px 18px;
+}
+
+[data-edition="premium"] .font-display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+[data-edition="premium"] .tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+[data-edition="premium"] .font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle hero sheen & micro-grain */
+[data-edition="premium"] .mugen-premium-hero-surface {
+  position: relative;
+  background:
+    radial-gradient(120% 90% at 10% 0%, var(--accent-soft), transparent 55%),
+    var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+}
+
+[data-edition="premium"] .mugen-premium-glass {
+  background-color: var(--bg-glass);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+}
+
+/* Purposeful Motion */
+@keyframes mugenPremiumFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mugenPremiumPulseAmbient {
+  0%, 100% {
+    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.06) translate3d(1.5%, -1.5%, 0);
+    opacity: 0.92;
+  }
+}
+
+[data-edition="premium"] .mugen-premium-enter {
+  animation: mugenPremiumFadeSlideUp var(--duration-slow) var(--ease-spring) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-edition="premium"] *,
+  [data-edition="premium"] *::before,
+  [data-edition="premium"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+[data-edition="premium"][data-animation="off"] *,
+[data-edition="premium"][data-animation="off"] *::before,
+[data-edition="premium"][data-animation="off"] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+}
+
+/* Native platform feel: no overscroll glow, no tap flash, no 300ms delay, thin scrollbars */
+[data-edition="premium"] html,
+[data-edition="premium"] body {
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+[data-edition="premium"] button,
+[data-edition="premium"] nav,
+[data-edition="premium"] aside,
+[data-edition="premium"] header {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+[data-edition="premium"] ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+[data-edition="premium"] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+[data-edition="premium"] ::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+[data-edition="premium"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}

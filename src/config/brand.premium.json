@@ -1,0 +1,22 @@
+{
+  "displayName": "Mugen Premium",
+  "shortName": "Mugen",
+  "tagline": "Your time, limitless.",
+  "description": "Mugen Premium — Refined personal operating system for habits, focus, notes, goals, and reminders.",
+  "accentColor": "#D4B270",
+  "themeColorDark": "#0D0D10",
+  "themeColorLight": "#FAF8F5",
+  "supportEmail": "support@mugen-app.example",
+  "websiteUrl": "https://mugen-app.example",
+  "privacyUrl": "/privacy-premium.html",
+  "termsUrl": "/terms-premium.html",
+  "androidApplicationId": "com.mugen.premium",
+  "desktopAppId": "com.mugen.premium",
+  "protocol": "mugen-premium",
+  "storagePrefix": "mugen-premium",
+  "favicon": "/favicon-premium.svg",
+  "manifest": "/manifest.premium.webmanifest",
+  "icon192": "/icon-192-premium.svg",
+  "icon512": "/icon-512-premium.svg",
+  "trayIcon": "/tray-mugen-premium.svg"
+}

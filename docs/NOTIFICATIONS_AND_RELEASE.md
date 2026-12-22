@@ -1,0 +1,56 @@
+# MUGEN Cross-Platform Notifications, Sync & Release Guide
+
+## 1. Platform Notification Behavior & Limitations
+
+| Platform | Mechanism | Closed/Background Support | Limitations |
+| --- | --- | --- | --- |
+| **Web / PWA** | Notification API + Service Worker (`public/sw.js`) + Web Audio API | Notifications & sounds fire while app/PWA tab is open and running | Browsers suspend JS timers & Web Audio when the tab or browser is completely closed. Browser autoplay policy requires 1 user gesture to unlock `AudioContext` (handled automatically on first click/key, with an "Enable Sound" banner fallback). |
+| **Android APK (Capacitor)** | `@capacitor/local-notifications` + `AlarmManager` (`allowWhileIdle: true`) + `res/raw/*.wav` | Fires with app closed, screen locked, and after reboot (`RECEIVE_BOOT_COMPLETED`) | Rolling window of top 60 upcoming alerts (next 40 days) is synced on launch/resume/edit/sync to stay within OS limits. OEMs like Xiaomi/Oppo/Vivo/OnePlus may throttle alarms unless Battery Optimization is set to **Unrestricted** and **Exact Alarms** (`SCHEDULE_EXACT_ALARM`) are allowed. |
+| **Desktop (Electron)** | Main-process timestamp watchdog + hidden `audio.html` + native `Notification` + System Tray | Fires when main window is closed to tray; recovers missed alarms on OS wake (`powerMonitor.resume`) | Action buttons on OS notifications are natively supported on macOS; on Windows/Linux, clicking the notification opens the reminder and the frameless Critical Alarm window offers big Done/Snooze buttons. |
+
+---
+
+## 2. Optional Extras (Kept Off by Default)
+
+### Optional Firebase Cloud Messaging (FCM) Web Push
+- MUGEN does **not** require a paid server or FCM. Each synced device schedules its own local notifications from `SyncBundle.reminders`.
+- If you later want server-pushed Web Push when all browser tabs are closed:
+  1. Add `firebase-messaging-sw.js` in `public/` and a VAPID key in `.env` (`VITE_FIREBASE_VAPID_KEY`).
+  2. Call `getMessaging()` + `getToken()` only when the user opts into Web Push, and deploy a lightweight Cloud Function / cron worker to send FCM messages.
+
+### Optional Full Google Calendar API Sync
+- Every reminder already includes a zero-permission **"Add to Google Calendar"** button (`https://calendar.google.com/calendar/render?action=TEMPLATE...`) plus `.ics` export/import.
+- Full two-way Google Calendar API sync requires creating an OAuth consent screen with the `https://www.googleapis.com/auth/calendar.events` scope and passing Google's OAuth app verification.
+
+---
+
+## 3. Electron Google Sign-In Architecture
+
+Google blocks OAuth inside embedded Electron `BrowserWindow`s (`disallowed_useragent`). MUGEN solves this using the **System-Browser Loopback OAuth flow**:
+1. `electron/main.mjs` starts a temporary `http://127.0.0.1:<ephemeral-port>/oauth/callback` server and opens the user's default browser (`shell.openExternal`) to Google's OAuth 2.0 endpoint with a cryptographic `state` & `nonce`.
+2. After consent, Google redirects to `127.0.0.1`, the callback page forwards the `id_token`/`access_token` back to Electron, the loopback server shuts down immediately, and Firebase authenticates via `signInWithCredential(auth, GoogleAuthProvider.credential(...))`.
+3. Set `VITE_GOOGLE_OAUTH_CLIENT_ID` in `.env` (from Google Cloud Console -> Web/Desktop OAuth client, with `http://127.0.0.1` authorized).
+
+---
+
+## 4. Code Signing & Release Costs
+
+- **Free (Unsigned Builds)**:
+  - GitHub Actions builds and publishes Web (`dist/`), Android Debug APK (`MUGEN-*.apk`), Windows NSIS + Portable `.exe`, macOS `.dmg`, and Linux `.AppImage` + `.deb` to GitHub Releases at **$0**.
+  - **Windows SmartScreen**: Unsigned `.exe` installers show *"Windows protected your PC — Unknown publisher"*. Users click **More info → Run anyway**.
+  - **macOS Gatekeeper**: Unsigned `.dmg` apps require **Right-click → Open → Open** (or `xattr -cr /Applications/MUGEN.app`).
+  - **Android APK**: Debug-signed APKs install directly via *"Install unknown apps"*; for Play Store release, generate a local release keystore (`keytool`) for free.
+- **Paid (Trusted Certificates)**:
+  - **macOS Notarization**: Requires an **Apple Developer Program** membership ($99/year) + `CSC_LINK` / `APPLE_ID` secrets.
+  - **Windows Authenticode**: Requires a commercial/EV Code Signing certificate (~$150–$400/year) or Azure Trusted Signing.
+
+---
+
+## 5. Android Manifest & Sound Files Summary
+
+- **Manifest** (`android/app/src/main/AndroidManifest.xml`):
+  - Permissions: `INTERNET`, `POST_NOTIFICATIONS`, `SCHEDULE_EXACT_ALARM`, `RECEIVE_BOOT_COMPLETED`, `WAKE_LOCK`, `VIBRATE`.
+  - Deep link scheme: `com.mugen.app://` and `mugen://`.
+  - Optional full-screen intent (`USE_FULL_SCREEN_INTENT`) is omitted by default because Android 14+ restricts it on Play Store unless declared as a dedicated alarm/phone app; Critical reminders use high-importance (`importance: 5`) lock-screen notifications instead.
+- **Bundled Sound Files**:
+  - Generated by `node scripts/generate-sounds.mjs` from `src/utils/soundDefinitions.ts` into `android/app/src/main/res/raw/mugen_<id>.wav` (28 files) and `public/sounds/<id>.wav`.

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg512" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#221D30"/>
+      <stop offset="100%" stop-color="#14141B"/>
+    </linearGradient>
+    <linearGradient id="loop512" x1="64" y1="300" x2="448" y2="230" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F29BB5"/>
+      <stop offset="35%" stop-color="#F4A261"/>
+      <stop offset="70%" stop-color="#9B8AE6"/>
+      <stop offset="100%" stop-color="#6FA8DC"/>
+    </linearGradient>
+    <linearGradient id="leaf512" x1="256" y1="80" x2="256" y2="236" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#80ED99"/>
+      <stop offset="100%" stop-color="#2E6F40"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="122" fill="url(#bg512)"/>
+  <circle cx="256" cy="266" r="148" fill="#9B8AE6" fill-opacity="0.14"/>
+  <path d="M152 336C102.4 336 68 300 68 260C68 220 102.4 184 152 184C204 184 236 232 256 260C276 288 308 336 360 336C409.6 336 444 300 444 260C444 220 409.6 184 360 184C308 184 276 232 256 260C236 288 204 336 152 336Z" stroke="url(#loop512)" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M256 260V128" stroke="#80ED99" stroke-width="20" stroke-linecap="round"/>
+  <path d="M256 189C206.5 189 174.5 152 182.5 101C233 104 256 141 256 189Z" fill="url(#leaf512)"/>
+  <path d="M256 165C305.5 165 336 128 328 81C278.5 82.5 256 120 256 165Z" fill="#74C69D"/>
+  <circle cx="118" cy="112" r="14" fill="#F2C94C"/>
+  <circle cx="394" cy="122" r="13" fill="#F29BB5"/>
+  <text x="256" y="438" text-anchor="middle" fill="#FFFFFF" font-family="Poppins, sans-serif" font-size="58" font-weight="800" letter-spacing="16">MUGEN</text>
+</svg>

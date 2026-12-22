@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="mpBg" cx="30%" cy="20%" r="85%">
+      <stop offset="0%" stop-color="#1E1D22"/>
+      <stop offset="100%" stop-color="#09090B"/>
+    </radialGradient>
+    <linearGradient id="mpGold" x1="96" y1="160" x2="416" y2="352" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F0D9A8"/>
+      <stop offset="50%" stop-color="#D4B270"/>
+      <stop offset="100%" stop-color="#9C7632"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#mpBg)"/>
+  <rect x="12" y="12" width="488" height="488" rx="100" stroke="url(#mpGold)" stroke-opacity="0.28" stroke-width="4"/>
+  <circle cx="256" cy="256" r="168" stroke="url(#mpGold)" stroke-opacity="0.24" stroke-width="4"/>
+  <path d="M168 312C132 312 108 286.5 108 256C108 225.5 132 200 168 200C206.4 200 232 233.6 256 256C280 278.4 305.6 312 344 312C380 312 404 286.5 404 256C404 225.5 380 200 344 200C305.6 200 280 233.6 256 256C232 278.4 206.4 312 168 312Z" stroke="url(#mpGold)" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
